@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: wafu-othello
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app

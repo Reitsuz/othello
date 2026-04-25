@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>和風オセロ</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Hiragino Mincho ProN", serif;
+background:linear-gradient(#e6dfc8,#d8caa3);
+text-align:center;
+}
+
+h2{
+margin-top:10px;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:10px;
+background:rgba(255,255,255,0.3);
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(8,1fr);
+background:#b88a44;
+padding:8px;
+border-radius:8px;
+}
+
+.cell{
+aspect-ratio:1;
+background:#d2a45e;
+border:1px solid rgba(0,0,0,0.2);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.cell.placeable::after{
+content:"●";
+color:rgba(0,0,0,0.25);
+font-size:18px;
+}
+
+.cell:hover{
+background:#e0b873;
+cursor:pointer;
+}
+
+.black{
+width:80%;
+height:80%;
+background:radial-gradient(#444,#000);
+border-radius:50%;
+box-shadow:inset -3px -3px 6px rgba(0,0,0,0.6);
+}
+
+.white{
+width:80%;
+height:80%;
+background:radial-gradient(#fff,#ccc);
+border-radius:50%;
+box-shadow:inset -3px -3px 6px rgba(0,0,0,0.3);
+}
+
+button{
+margin:10px;
+padding:10px 20px;
+border:none;
+background:#6b4f2a;
+color:white;
+border-radius:6px;
+font-size:16px;
+}
+
+#info{
+margin:10px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>和風オセロ</h2>
+
+<div class="container">
+
+<div id="info"></div>
+
+<button onclick="reset()">最初から</button>
+
+<div class="board" id="board"></div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
